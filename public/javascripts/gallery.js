@@ -58,7 +58,11 @@ class Gallery {
   }
 
   renderNewComment(comment) {
-    this.commentsList.insertAdjacentHTML('beforeend', templates.comment(comment));
+    let newListItem = document.createElement('li');
+    newListItem.innerHTML = templates.comment(comment);
+    this.commentsList.append(newListItem);
+
+    this.commentsList = document.querySelector('#comments ul');
   }
 
   changeFigure(newFigure) {
